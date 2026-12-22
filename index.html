@@ -202,21 +202,16 @@
   const hasRefId = queryParams.has('ref_id');
   const refId = queryParams.get('ref_id');
   const SITES = [
-    "https://acepro.store",
-    "https://acquainte.xyz",
-    "https://acquant.xyz",
-    "https://affectional.xyz",
-    "https://aiwhatis.xyz",
-    "https://ai-xan.xyz",
-    "https://aquantancee.xyz",
-    "http://aigirlfriend.baby",
-  ]
-  // 随机选择一个备用域名
-  const RANDOM_SITES = [
-    "aigirlfriend.baby",
-    "ai-xan.xyz",
-    "acquainte.xyz"
+    "https://afengy.ai",
+    "https://afyue.cc",
+    "https://ifyue.cc",
+    "https://fychat.me",
+    "https://fyai.chat",
+    "https://afyue.fun",
+    "https://ifyue.fun",
   ];
+  // 从完整备用域名列表中随机选择，避免两份列表不一致
+  const RANDOM_SITES = SITES.map(site => new URL(site).hostname);
   const randomSite = RANDOM_SITES[Math.floor(Math.random() * RANDOM_SITES.length)];
   const allSiteList = document.getElementById('all-site-list');
   const startBtn = document.getElementById('start-btn');
